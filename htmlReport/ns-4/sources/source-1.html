@@ -1,0 +1,173 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DepositAccountDetailService</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.dukhan.bank.FetchAccountDetails.service</a>
+</div>
+
+<h1>Coverage Summary for Class: DepositAccountDetailService (com.dukhan.bank.FetchAccountDetails.service)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">DepositAccountDetailService</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (38/38)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.dukhan.bank.FetchAccountDetails.service;
+&nbsp;
+&nbsp;import com.dukhan.bank.FetchAccountDetails.dto.AccountDetailResponse;
+&nbsp;import com.dukhan.bank.FetchAccountDetails.entity.DepositAccountDetail;
+&nbsp;import com.dukhan.bank.FetchAccountDetails.exceptionHandler.ResourceNotFoundException;
+&nbsp;import com.dukhan.bank.FetchAccountDetails.repository.AccountRepository;
+&nbsp;import lombok.RequiredArgsConstructor;
+&nbsp;import org.springframework.stereotype.Service;
+&nbsp;
+&nbsp;@Service
+&nbsp;@RequiredArgsConstructor
+&nbsp;public class DepositAccountDetailService implements AccountService{
+&nbsp;
+&nbsp;    private final AccountRepository repository;
+&nbsp;
+&nbsp;    public AccountDetailResponse getAccountDetailByAcctNumber(String acctNumber) {
+<b class="fc">&nbsp;        DepositAccountDetail entity = repository.findByAcctNumber(acctNumber)</b>
+<b class="fc">&nbsp;                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;No Data Found&quot;));</b>
+&nbsp;
+<b class="fc">&nbsp;        return AccountDetailResponse.builder()</b>
+<b class="fc">&nbsp;                .referenceNum(entity.getReferenceNum())</b>
+<b class="fc">&nbsp;                .acctNumber(entity.getAcctNumber())</b>
+<b class="fc">&nbsp;                .availableBalance(entity.getAvailableBalance())</b>
+<b class="fc">&nbsp;                .currentBalance(entity.getCurrentBalance())</b>
+<b class="fc">&nbsp;                .currencyCode(entity.getCurrencyCode())</b>
+<b class="fc">&nbsp;                .acctStatus(entity.getAcctStatus() != null ? entity.getAcctStatus().trim() : null)</b>
+<b class="fc">&nbsp;                .tenor(entity.getTenor())</b>
+<b class="fc">&nbsp;                .availLocalCurrencyBalance(entity.getAvailLocalCurrencyBalance())</b>
+<b class="fc">&nbsp;                .currentBalanceBegin(entity.getCurrentBalanceBegin())</b>
+<b class="fc">&nbsp;                .lastDepositAmount(entity.getLastDepositAmount())</b>
+<b class="fc">&nbsp;                .lastDepositDate(entity.getLastDepositDate())</b>
+<b class="fc">&nbsp;                .lastWithdrawalAmount(entity.getLastWithdrawalAmount())</b>
+<b class="fc">&nbsp;                .lastWithdrawalDate(entity.getLastWithdrawalDate())</b>
+<b class="fc">&nbsp;                .customerType(entity.getCustomerType())</b>
+<b class="fc">&nbsp;                .passBookFlag(entity.getPassBookFlag())</b>
+<b class="fc">&nbsp;                .passBookBalance(entity.getPassBookBalance())</b>
+<b class="fc">&nbsp;                .passBookCredits(entity.getPassBookCredits())</b>
+<b class="fc">&nbsp;                .passBookDebits(entity.getPassBookDebits())</b>
+<b class="fc">&nbsp;                .passBookLastItemPrinted(entity.getPassBookLastItemPrinted())</b>
+<b class="fc">&nbsp;                .passBookDiscrepancyDate(entity.getPassBookDiscrepancyDate())</b>
+<b class="fc">&nbsp;                .relationshipUserName(entity.getRelationshipUserName())</b>
+<b class="fc">&nbsp;                .relationshipUserId(entity.getRelationshipUserId())</b>
+<b class="fc">&nbsp;                .memoNet(entity.getMemoNet())</b>
+<b class="fc">&nbsp;                .ucfAmount(entity.getUcfAmount())</b>
+<b class="fc">&nbsp;                .interestYearToDate(entity.getInterestYearToDate())</b>
+<b class="fc">&nbsp;                .interestPaidLastYear(entity.getInterestPaidLastYear())</b>
+<b class="fc">&nbsp;                .custPermId(entity.getCustPermId())</b>
+<b class="fc">&nbsp;                .branchId(entity.getBranchId())</b>
+<b class="fc">&nbsp;                .holdBal(entity.getHoldBal())</b>
+<b class="fc">&nbsp;                .noSignaturesFlag(entity.getNoSignaturesFlag())</b>
+<b class="fc">&nbsp;                .memoFlat(entity.getMemoFlat())</b>
+<b class="fc">&nbsp;                .classCode(entity.getClassCode())</b>
+<b class="fc">&nbsp;                .classDesc(entity.getClassDesc())</b>
+<b class="fc">&nbsp;                .requestTime(entity.getRequestTime())</b>
+<b class="fc">&nbsp;                .build();</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 11:45</div>
+</div>
+</body>
+</html>

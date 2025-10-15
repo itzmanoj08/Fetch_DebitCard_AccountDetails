@@ -1,0 +1,199 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > DepositAccountDetail</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.dukhan.bank.FetchAccountDetails.entity</a>
+</div>
+
+<h1>Coverage Summary for Class: DepositAccountDetail (com.dukhan.bank.FetchAccountDetails.entity)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+</tr>
+  <tr>
+    <td class="name">DepositAccountDetail$HibernateInstantiator</td>
+  </tr>
+  <tr>
+    <td class="name">DepositAccountDetail$HibernateProxy</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.dukhan.bank.FetchAccountDetails.entity;
+&nbsp;
+&nbsp;import jakarta.persistence.*;
+&nbsp;import lombok.AllArgsConstructor;
+&nbsp;import lombok.Builder;
+&nbsp;import lombok.Data;
+&nbsp;import lombok.NoArgsConstructor;
+&nbsp;
+&nbsp;import java.math.BigDecimal;
+&nbsp;import java.time.LocalDate;
+&nbsp;
+&nbsp;@Entity
+&nbsp;@Table(name = &quot;deposit_account_detail&quot;)
+&nbsp;@Data
+&nbsp;@NoArgsConstructor
+&nbsp;@AllArgsConstructor
+&nbsp;@Builder
+&nbsp;public class DepositAccountDetail {
+&nbsp;
+&nbsp;    @Id
+&nbsp;    @GeneratedValue(strategy = GenerationType.IDENTITY)
+&nbsp;    private Long id;
+&nbsp;
+&nbsp;    @Column(name = &quot;reference_num&quot;, nullable = false, length = 24)
+&nbsp;    private String referenceNum;
+&nbsp;
+&nbsp;    @Column(name = &quot;acct_number&quot;, nullable = false, unique = true, length = 35)
+&nbsp;    private String acctNumber;
+&nbsp;
+&nbsp;    @Column(name = &quot;available_balance&quot;)
+&nbsp;    private BigDecimal availableBalance;
+&nbsp;
+&nbsp;    @Column(name = &quot;current_balance&quot;)
+&nbsp;    private BigDecimal currentBalance;
+&nbsp;
+&nbsp;    @Column(name = &quot;currency_code&quot;, length = 3)
+&nbsp;    private String currencyCode;
+&nbsp;
+&nbsp;    @Column(name = &quot;acct_status&quot;, length = 20)
+&nbsp;    private String acctStatus;
+&nbsp;
+&nbsp;    @Column(name = &quot;tenor&quot;, length = 50)
+&nbsp;    private String tenor;
+&nbsp;
+&nbsp;    @Column(name = &quot;avail_local_currency_balance&quot;)
+&nbsp;    private BigDecimal availLocalCurrencyBalance;
+&nbsp;
+&nbsp;    @Column(name = &quot;current_balance_begin&quot;)
+&nbsp;    private BigDecimal currentBalanceBegin;
+&nbsp;
+&nbsp;    @Column(name = &quot;last_deposit_amount&quot;)
+&nbsp;    private BigDecimal lastDepositAmount;
+&nbsp;
+&nbsp;    @Column(name = &quot;last_deposit_date&quot;)
+&nbsp;    private LocalDate lastDepositDate;
+&nbsp;
+&nbsp;    @Column(name = &quot;last_withdrawal_amount&quot;)
+&nbsp;    private BigDecimal lastWithdrawalAmount;
+&nbsp;
+&nbsp;    @Column(name = &quot;last_withdrawal_date&quot;)
+&nbsp;    private LocalDate lastWithdrawalDate;
+&nbsp;
+&nbsp;    @Column(name = &quot;customer_type&quot;, length = 1)
+&nbsp;    private String customerType;
+&nbsp;
+&nbsp;    @Column(name = &quot;passbook_flag&quot;, length = 1)
+&nbsp;    private String passBookFlag;
+&nbsp;
+&nbsp;    @Column(name = &quot;passbook_balance&quot;)
+&nbsp;    private BigDecimal passBookBalance;
+&nbsp;
+&nbsp;    @Column(name = &quot;passbook_credits&quot;)
+&nbsp;    private BigDecimal passBookCredits;
+&nbsp;
+&nbsp;    @Column(name = &quot;passbook_debits&quot;)
+&nbsp;    private BigDecimal passBookDebits;
+&nbsp;
+&nbsp;    @Column(name = &quot;passbook_last_item_printed&quot;)
+&nbsp;    private Integer passBookLastItemPrinted;
+&nbsp;
+&nbsp;    @Column(name = &quot;passbook_discrepancy_date&quot;)
+&nbsp;    private LocalDate passBookDiscrepancyDate;
+&nbsp;
+&nbsp;    @Column(name = &quot;relationship_user_name&quot;, length = 50)
+&nbsp;    private String relationshipUserName;
+&nbsp;
+&nbsp;    @Column(name = &quot;relationship_user_id&quot;)
+&nbsp;    private Integer relationshipUserId;
+&nbsp;
+&nbsp;    @Column(name = &quot;memo_net&quot;)
+&nbsp;    private BigDecimal memoNet;
+&nbsp;
+&nbsp;    @Column(name = &quot;ucf_amount&quot;)
+&nbsp;    private BigDecimal ucfAmount;
+&nbsp;
+&nbsp;    @Column(name = &quot;interest_year_to_date&quot;)
+&nbsp;    private BigDecimal interestYearToDate;
+&nbsp;
+&nbsp;    @Column(name = &quot;interest_paid_last_year&quot;)
+&nbsp;    private BigDecimal interestPaidLastYear;
+&nbsp;
+&nbsp;    @Column(name = &quot;cust_perm_id&quot;)
+&nbsp;    private Integer custPermId;
+&nbsp;
+&nbsp;    @Column(name = &quot;branch_id&quot;)
+&nbsp;    private Integer branchId;
+&nbsp;
+&nbsp;    @Column(name = &quot;hold_bal&quot;)
+&nbsp;    private BigDecimal holdBal;
+&nbsp;
+&nbsp;    @Column(name = &quot;no_signatures_flag&quot;)
+&nbsp;    private Integer noSignaturesFlag;
+&nbsp;
+&nbsp;    @Column(name = &quot;memo_flat&quot;)
+&nbsp;    private BigDecimal memoFlat;
+&nbsp;
+&nbsp;    @Column(name = &quot;class_code&quot;, length = 10)
+&nbsp;    private String classCode;
+&nbsp;
+&nbsp;    @Column(name = &quot;class_desc&quot;, length = 100)
+&nbsp;    private String classDesc;
+&nbsp;
+&nbsp;    @Column(name = &quot;request_time&quot;, nullable = false, length = 17)
+&nbsp;    private String requestTime;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2025-10-11 11:45</div>
+</div>
+</body>
+</html>
